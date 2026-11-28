@@ -1,6 +1,12 @@
 <footer class="journal-footer">
   <div class="journal-width journal-footer-inner">
     <p>© {{ site.time | date: '%Y' }} {{ site.title | escape }} · <a href="https://huangxuan.me">Hux Blog</a></p>
+    {% if jekyll.environment == 'production' %}
+    <p id="vercount_container_site_uv" style="display: none">
+      累计访客 <span id="vercount_value_site_uv"></span> 人
+    </p>
+    <script async src="https://events.vercount.one/js"></script>
+    {% endif %}
     {% include sns-links.html %}
   </div>
 </footer>
