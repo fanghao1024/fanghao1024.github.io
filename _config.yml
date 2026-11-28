@@ -47,6 +47,15 @@ anchorjs: true # if you want to customize anchor. check out line:181 of `post.ht
 # `$ gem install jekyll-paginate`
 plugins: [jekyll-paginate]
 
+# Markdown notes without front matter use the reading layout.
+# HTML exports already contain their own document and styles.
+defaults:
+  - scope:
+      path: "_posts/**/*.md"
+      type: posts
+    values:
+      layout: post
+
 # Markdown settings
 # replace redcarpet to kramdown,
 # although redcarpet can auto highlight code, the lack of header-id make the catalog impossible, so I switch to kramdown
@@ -85,7 +94,7 @@ featured-tags: true # whether or not using Feature-Tags
 featured-condition-size: 1 # A tag will be featured if the size of it is more than this condition value
 
 # Progressive Web Apps
-chrome-tab-theme-color: "#000000"
+chrome-tab-theme-color: "#183e2d"
 service-worker: true
 
 # MathJax rendering for layout:page (e.g. post preview)

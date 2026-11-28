@@ -2,98 +2,45 @@
 layout: default
 ---
 
-<!-- Image to hack wechat -->
-<!-- <img src="/img/icon_wechat.png" width="0" height="0"> -->
-<!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
+<article class="journal-width journal-post">
+  {% include intro-header.html type='post' %}
 
-<!-- Post Header -->
-{% include intro-header.html type='post' %}
+  <div class="journal-reading{% if page.no-catalog %} journal-reading-single{% endif %}">
+    <div class="journal-prose post-container">
+      {% if page.multilingual %}{% include multilingual-sel.html %}{% endif %}
 
-<!-- Post Content -->
-<article>
-    <div class="container">
-        <div class="row">
-
-    <!-- Post Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container">
-
-                <!-- Multi-Lingual -->
-                {% if page.multilingual %}
-                    {% include multilingual-sel.html %}
-                {% endif %}
-
-				{{ content }}
-
-                <hr style="visibility: hidden;">
-                <ul class="pager">
-                    {% if page.previous.url %}
-                    <li class="previous">
-                        <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title}}">
-                        Previous<br>
-                        <span>{{page.previous.title}}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                    {% if page.next.url %}
-                    <li class="next">
-                        <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title}}">
-                        Next<br>
-                        <span>{{page.next.title}}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                </ul>
-                <hr style="visibility: hidden;">
-
-                {% if site.disqus_username %}
-                <!-- disqus 评论框 start -->
-                <div class="comment">
-                    <div id="disqus_thread" class="disqus-thread"></div>
-                </div>
-                <!-- disqus 评论框 end -->
-                {% endif %}
-
-                {% if site.netease_comment %}
-                <!-- 网易云跟帖 评论框 start -->
-                <div id="cloud-tie-wrapper" class="cloud-tie-wrapper"></div>
-                <!-- 网易云跟帖 评论框 end -->
-                {% endif %}
-            </div>  
-
-    <!-- Side Catalog Container -->
-        {% unless page.no-catalog %}
-            <div class="
-                col-lg-2 col-lg-offset-0
-                visible-lg-block
-                sidebar-container
-                catalog-container">
-                <div class="side-catalog">
-                    <hr class="hidden-sm hidden-xs">
-                    <h5>
-                        <a class="catalog-toggle" href="#">CATALOG</a>
-                    </h5>
-                    <ul class="catalog-body"></ul>
-                </div>
-            </div>
-        {% endunless %}
-
-    <!-- Sidebar Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-                <!-- Featured Tags -->
-               <!-- {% include featured-tags.html bottom=true %} -->
-
-                <!-- Friends Blog -->
-                <!--{% include friends.html %} -->
-            </div>
-        </div>
+      {{ content | remove: '<p>[toc]</p>' }}
     </div>
+
+    {% unless page.no-catalog %}
+    <aside class="journal-contents" aria-labelledby="contents-title" hidden>
+      <h2 id="contents-title">文章目录</h2>
+      <ul class="catalog-body"></ul>
+    </aside>
+    {% endunless %}
+  </div>
+
+  {% if page.previous.url or page.next.url %}
+  <nav class="journal-post-pagination" aria-label="相邻文章">
+    {% if page.previous.url %}
+    <a class="journal-post-previous" href="{{ page.previous.url | relative_url }}">
+      <span>上一篇</span>{{ page.previous.title | escape }}
+    </a>
+    {% endif %}
+    {% if page.next.url %}
+    <a class="journal-post-next" href="{{ page.next.url | relative_url }}">
+      <span>下一篇</span>{{ page.next.title | escape }}
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  {% if site.disqus_username %}
+  <div class="comment" id="disqus_thread"></div>
+  {% endif %}
+  {% if site.netease_comment %}
+  <div id="cloud-tie-wrapper" class="cloud-tie-wrapper"></div>
+  {% endif %}
 </article>
 
 <!-- add support for mathjax by voleking-->
@@ -156,7 +103,7 @@ layout: default
           placement: 'right',
           // icon: '#'
         };
-        anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
+        anchors.add('.journal-prose h2, .journal-prose h3, .journal-prose h4, .journal-prose h5, .journal-prose h6');
     })
 </script>
 <style>

@@ -1,46 +1,80 @@
 ---
-layout: page
-description: "「不断探索 享受乐趣」"
+layout: default
+home: true
+description: "不断探索，享受乐趣。"
 ---
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate:300 }}
-            {% else %}
-                {{ post.content | strip_html | truncate:200 }}
-            {% endif %}
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-</div>
-<hr>
-{% endfor %}
+{% assign posts = paginator.posts | default: site.posts %}
+{% assign page_number = paginator.page | default: 1 %}
+<div class="journal-width">
+  {% if page_number == 1 %}
+  <section class="home-intro" aria-labelledby="home-title">
+    <div class="home-intro-text">
+      <p class="home-byline">方浩的个人博客</p>
+      <h1 id="home-title">不断探索，<br>享受乐趣。</h1>
+      <p class="home-description">写关于强化学习、算法交易与编程的笔记，也记录工作与生活中的思考。</p>
+      <a class="journal-button journal-button-primary" href="#latest">浏览文章</a>
+    </div>
+    <img class="home-image" src="{{ '/img/IMG_0647.JPG' | relative_url }}"
+      alt="蓝天下的湖面倒映着山林，近处漂着一片荷叶" fetchpriority="high">
+  </section>
+  {% endif %}
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
+  <div class="journal-columns{% unless site.sidebar %} journal-columns-single{% endunless %}">
+    <section class="recent-posts" id="latest" aria-labelledby="latest-title">
+      <div class="journal-section-heading">
+        {% if page_number == 1 %}
+        <h2 id="latest-title">最近文章</h2>
+        {% else %}
+        <h1 id="latest-title">文章</h1>
+        {% endif %}
+        <a href="{{ '/archive/' | relative_url }}">全部文章</a>
+      </div>
+
+      {% for post in posts %}
+      <article class="journal-preview{% if forloop.first and page_number == 1 %} journal-preview-lead{% endif %}">
+        <time class="journal-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+        {% if page_number == 1 %}
+        <h3 class="journal-preview-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% else %}
+        <h2 class="journal-preview-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        {% endif %}
+        {% assign summary = post.description | default: post.subtitle %}
+        {% if summary == nil and forloop.first and page_number == 1 and post.layout == 'post' %}
+          {% assign summary = post.excerpt | split: '<pre' | first | strip_html | remove: '[toc]' | normalize_whitespace | strip %}
+        {% endif %}
+        {% if summary and summary != empty %}
+        <p class="journal-preview-excerpt">{{ summary | truncate: 135 | escape_once }}</p>
+        {% endif %}
+        {% if post.tags.size > 0 %}
+        <ul class="journal-tags" aria-label="文章标签">
+          {% for tag in post.tags limit: 3 %}
+          <li><a href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+
+      {% if paginator.total_pages > 1 %}
+      <nav class="journal-pagination" aria-label="文章分页">
+        {% if paginator.previous_page %}
+        <a class="journal-button" href="{{ paginator.previous_page_path | relative_url }}">上一页</a>
+        {% endif %}
+        <span>第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+        {% if paginator.next_page %}
+        <a class="journal-button" href="{{ paginator.next_page_path | relative_url }}">下一页</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </section>
+
+    {% if site.sidebar %}
+    <aside class="journal-sidebar" aria-label="博客信息">
+      {% include featured-tags.html limit=8 %}
+      {% include short-about.html %}
+      {% include friends.html %}
+    </aside>
     {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+  </div>
+</div>

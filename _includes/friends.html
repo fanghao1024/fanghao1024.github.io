@@ -1,9 +1,10 @@
 {% if site.friends %}
-<hr>
-<h5>FRIENDS</h5>
-<ul class="list-inline">
-  {% for friend in site.friends %}
-  <li><a href="{{friend.href}}">{{friend.title}}</a></li>
-  {% endfor %}
-</ul>
+<section class="journal-friends">
+  <h2>友情链接</h2>
+  <ul>
+    {% for friend in site.friends %}
+    <li><a href="{{ friend.href }}">{{ friend.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
 {% endif %}
