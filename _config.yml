@@ -47,11 +47,10 @@ anchorjs: true # if you want to customize anchor. check out line:181 of `post.ht
 # `$ gem install jekyll-paginate`
 plugins: [jekyll-paginate]
 
-# Markdown notes without front matter use the reading layout.
-# HTML exports already contain their own document and styles.
+# Both Markdown and HTML posts use the reading layout.
 defaults:
   - scope:
-      path: "_posts/**/*.md"
+      path: ""
       type: posts
     values:
       layout: post
@@ -63,6 +62,7 @@ defaults:
 markdown: kramdown
 kramdown:
   input: GFM # use Github Flavored Markdown !important
+  math_engine: mathjax
   syntax_highlighter_opts:
     span:
       line_numbers: false
@@ -96,9 +96,6 @@ featured-condition-size: 1 # A tag will be featured if the size of it is more th
 # Progressive Web Apps
 chrome-tab-theme-color: "#183e2d"
 service-worker: true
-
-# MathJax rendering for layout:page (e.g. post preview)
-page-mathjax: true
 
 # Friends
 friends:

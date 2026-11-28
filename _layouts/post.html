@@ -2,6 +2,7 @@
 layout: default
 ---
 
+{% assign post_extension = page.path | split: '.' | last %}
 <article class="journal-width journal-post">
   {% include intro-header.html type='post' %}
 
@@ -9,7 +10,11 @@ layout: default
     <div class="journal-prose post-container">
       {% if page.multilingual %}{% include multilingual-sel.html %}{% endif %}
 
-      {{ content | remove: '<p>[toc]</p>' }}
+      {% if post_extension == 'html' %}
+        {% include html-post-content.html article=content %}
+      {% else %}
+        {{ content | remove: '<p>[toc]</p>' }}
+      {% endif %}
     </div>
 
     {% unless page.no-catalog %}
@@ -43,9 +48,12 @@ layout: default
   {% endif %}
 </article>
 
-<!-- add support for mathjax by voleking-->
 {% if page.mathjax %}
   {% include mathjax_support.html %}
+{% elsif page.mathjax != false and post_extension != 'html' %}
+  {% if content contains '\(' or content contains '\[' %}
+    {% include mathjax_support.html %}
+  {% endif %}
 {% endif %}
 
 {% if site.netease_comment %}

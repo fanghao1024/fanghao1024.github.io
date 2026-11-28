@@ -1,0 +1,33 @@
+{%- assign article = include.article -%}
+{%- assign joplin_content = '<div id="rendered-md">' -%}
+{%- assign typora_content = "<div class='typora-export-content'>" -%}
+
+{%- if article contains joplin_content and article contains 'font-family: KaTeX_' -%}
+  {% comment %} Joplin places KaTeX and its embedded fonts in the first head stylesheet. {% endcomment %}
+  {%- assign export_head = article | split: '</head>' | first -%}
+  {%- assign katex_css = export_head | split: '<style>' | slice: 1 | first | split: '</style>' | first -%}
+  <style>{{ katex_css }}</style>
+
+  {%- assign fragment = article | split: joplin_content | last | split: '</body>' | first -%}
+  {%- assign top_rule = fragment | slice: 0, 5 -%}
+  {%- assign export_metadata = fragment | split: '<hr/>' | slice: 1 | first -%}
+  {%- if top_rule == '<hr/>' and export_metadata contains '<p>layout: post<br/>' -%}
+    {%- assign metadata_block = '<hr/>' | append: export_metadata | append: '<hr/>' -%}
+    {%- assign fragment = fragment | remove_first: metadata_block -%}
+  {%- endif -%}
+  {% comment %} The fragment includes the two closing divs from the export. {% endcomment %}
+  <div class="journal-joplin-export"><div id="rendered-md">
+  {{ fragment }}
+
+{%- elsif article contains typora_content -%}
+  {% comment %} Keep the SVG formulas and their glyph definitions inside the export body. {% endcomment %}
+  <div class="journal-typora-export">
+  {{ article | split: typora_content | last | split: '</body>' | first }}
+
+{%- elsif article contains '<body' and article contains '</body>' -%}
+  {%- assign body = article | split: '<body' | last | split: '</body>' | first -%}
+  {%- assign body_tag = body | split: '>' | first | append: '>' -%}
+  {{ body | remove_first: body_tag }}
+{%- else -%}
+  {{ article }}
+{%- endif -%}

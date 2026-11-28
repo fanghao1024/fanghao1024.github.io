@@ -1,27 +1,8 @@
-<!--
-<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>-->
-
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    TeX: {
-      equationNumbers: {
-        autoNumber: "AMS"
-      }
-    },
-    SVG: {
-      scale: 90
-    },
-    tex2jax: {
-      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-      inlineMath: [ ['$','$'] ],
-      displayMath: [ ['$$','$$'] ],
-      processEscapes: true,
-    }
-  });
+<script>
+  window.MathJax = {
+    startup: { elements: ['.journal-prose'] },
+    svg: { fontCache: 'global' },
+    options: { ignoreHtmlClass: 'katex|MathJax' }
+  };
 </script>
-
-<script type="text/javascript" async
-        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG">
-</script>
-
-
+<script defer src="{{ '/assets/mathjax/tex-svg-full.js' | relative_url }}"></script>

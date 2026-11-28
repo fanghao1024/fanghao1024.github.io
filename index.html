@@ -41,7 +41,11 @@ description: "不断探索，享受乐趣。"
         {% endif %}
         {% assign summary = post.description | default: post.subtitle %}
         {% if summary == nil and forloop.first and page_number == 1 and post.layout == 'post' %}
-          {% assign summary = post.excerpt | split: '<pre' | first | strip_html | remove: '[toc]' | normalize_whitespace | strip %}
+          {% assign post_extension = post.path | split: '.' | last %}
+          {% assign excerpt = post.excerpt | split: '<pre' | first %}
+          {% unless post_extension == 'html' or excerpt contains '\(' or excerpt contains '\[' %}
+            {% assign summary = excerpt | strip_html | remove: '[toc]' | normalize_whitespace | strip %}
+          {% endunless %}
         {% endif %}
         {% if summary and summary != empty %}
         <p class="journal-preview-excerpt">{{ summary | truncate: 135 | escape_once }}</p>

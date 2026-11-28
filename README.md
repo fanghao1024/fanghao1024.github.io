@@ -25,6 +25,20 @@ $ bundle install
 $ bundle exec jekyll serve  # alternatively, npm start
 ```
 
+### 写带公式的文章
+
+文章可以直接写成 Markdown 放在 `_posts/`。行内公式使用两边各两个美元符号，例如 `方差为 $$\sigma^2$$。`。独立公式将 `$$` 放在各自的一行，公式块前后各留一个空行。
+
+```markdown
+样本均值记作 $$\bar{x}$$。
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+```
+
+公式里的竖线可写成 `\vert`，避免被识别成 Markdown 表格的分隔符。Joplin 和 Typora 导出的 HTML 也可以放在 `_posts/`，会自动套用文章模板。
+
 ### Development (Build From Source)
 
 To modify the theme, you will need [Grunt](https://gruntjs.com/). There are numbers of tasks you can find in the `Gruntfile.js`, includes minifing JavaScript, compiling `.less` to `.css`, adding banners to keep the Apache 2.0 license intact, watching for changes, etc. 

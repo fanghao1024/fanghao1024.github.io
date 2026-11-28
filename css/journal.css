@@ -872,3 +872,56 @@ body > .paper-snackbar .action { color: #e3f1d9; }
 
   .journal-archive-list li { grid-template-columns: 2.9rem minmax(0, 1fr); }
 }
+
+.journal-prose mjx-container[display="true"] {
+  min-width: 0 !important; /* Override the minimum width added by MathJax. */
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .15em;
+}
+
+.journal-prose .katex-display {
+  overflow-y: hidden;
+  padding-block: .15em;
+}
+
+.journal-prose .katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+
+.journal-typora-export mjx-container[display="true"] {
+  display: block;
+  margin-block: 1em;
+  text-align: center;
+}
+
+.journal-typora-export mjx-container > svg {
+  overflow: visible;
+}
+
+.journal-typora-export mjx-assistive-mml {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.journal-typora-export .md-toc-item {
+  display: block;
+}
+
+.journal-joplin-export .joplin-editable .joplin-source {
+  display: none;
+}
+
+.journal-prose mjx-container:not([display="true"]),
+.journal-prose .katex:not(.katex-display > .katex) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}

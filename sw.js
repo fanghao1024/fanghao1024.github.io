@@ -24,7 +24,7 @@ const PRECACHE_LIST = [
   "./img/home-bg.jpg",
   "./img/404-bg.jpg",
   "./css/hux-blog.min.css",
-  "./css/journal.css",
+  "./css/journal.css?v=2",
   "./js/journal-search.js",
   "./js/archive.js",
   "./search.json",
